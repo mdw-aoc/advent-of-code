@@ -54,6 +54,7 @@ func TestPart2(t *testing.T) {
 	}
 }
 
+// gatherStandingSquares only finds squares that sit flat
 func gatherStandingSquares(input []string) []string {
 	all := allCorners(input)
 	set := NewSet(all...)
@@ -73,6 +74,7 @@ func gatherStandingSquares(input []string) []string {
 	return slices.Collect(maps.Keys(found))
 }
 
+// gatherAllSquares finds all squares, regardless of thier orientation
 func gatherAllSquares(input []string) []string {
 	all := allCorners(input)
 	set := NewSet(all...)
