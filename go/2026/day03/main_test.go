@@ -10,7 +10,7 @@ import (
 )
 
 func TestPart1Samples(t *testing.T) {
-	for i, test := range testCases {
+	for i, test := range part1TestCases {
 		t.Run(fmt.Sprint(i), func(t *testing.T) {
 			squares := gatherStandingSquares(test.Input)
 			if len(squares) != test.ExpectedCount {
@@ -32,19 +32,12 @@ func TestPart1(t *testing.T) {
 	}
 }
 
-func abs(v int) int {
-	if v < 0 {
-		return -v
-	}
-	return v
-}
-
 func gatherStandingSquares(input []string) []string {
-	all := allTrees(input)
-	set := NewSet(all)
+	all := allCorners(input)
+	set := NewSet(all...)
 	found := make(map[string]struct{})
 	for _, corner1 := range all {
-		for corner2 := range NewSet(filterRow(all, corner1)) {
+		for corner2 := range NewSet(filterRow(all, corner1)...) {
 			square := newSquare(corner1, corner2)
 			if !square.isValid(set) {
 				continue
@@ -73,7 +66,7 @@ func (this Point) String() string {
 
 type Set map[Point]struct{}
 
-func NewSet(from []Point) Set {
+func NewSet(from ...Point) Set {
 	result := make(Set)
 	for _, f := range from {
 		result[f] = struct{}{}
@@ -81,7 +74,12 @@ func NewSet(from []Point) Set {
 	return result
 }
 
-func allTrees(input []string) (results []Point) {
+func (this Set) Contains(p Point) bool {
+	_, result := this[p]
+	return result
+}
+
+func allCorners(input []string) (results []Point) {
 	for row, chars := range input {
 		for col, char := range chars {
 			if char == '#' {
@@ -98,18 +96,6 @@ func filterRow(all []Point, of Point) (results []Point) {
 			continue
 		}
 		if a.Row == of.Row {
-			results = append(results, a)
-		}
-	}
-	return results
-}
-
-func filterCol(all []Point, of Point) (results []Point) {
-	for _, a := range all {
-		if a == of {
-			continue
-		}
-		if a.Col == of.Col {
 			results = append(results, a)
 		}
 	}
@@ -133,12 +119,11 @@ func (this Square) String() string {
 	return strings.Join(all, " ")
 }
 func (this Square) isValid(field Set) bool {
-	_, a := field[this.a]
-	_, b := field[this.b]
-	_, c := field[this.c]
-	_, d := field[this.d]
-	set := NewSet([]Point{this.a, this.b, this.c, this.d})
-	return a && b && c && d && len(set) == 4
+	return field.Contains(this.a) &&
+		field.Contains(this.b) &&
+		field.Contains(this.c) &&
+		field.Contains(this.d) &&
+		4 == len(NewSet(this.a, this.b, this.c, this.d))
 }
 func newSquare(a, b Point) (result Square) {
 	result.a = a

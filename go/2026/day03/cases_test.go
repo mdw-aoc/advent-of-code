@@ -7,7 +7,7 @@ type testCase struct {
 	ExpectedCount int
 }
 
-var testCases = []testCase{
+var part1TestCases = []testCase{
 	{
 		Input: strings.Fields(`
 #...#
