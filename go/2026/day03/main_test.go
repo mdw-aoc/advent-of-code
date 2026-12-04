@@ -45,32 +45,16 @@ func gatherSquares(input []string) []string {
 	found := make(map[string]struct{})
 	for _, corner1 := range all {
 		for corner2 := range NewSet(filterRow(all, corner1)) {
-			length := abs(corner1.Col - corner2.Col)
-			bottomRow := corner1.Row + length
-			corner3 := Point{Row: bottomRow, Col: corner1.Col}
-			corner4 := Point{Row: bottomRow, Col: corner2.Col}
-			_, ok3 := set[corner3]
-			_, ok4 := set[corner4]
+			square := newSquare(corner1, corner2)
+			if !square.isValid(set) {
+				continue
+			}
+			_, ok3 := set[square.c]
+			_, ok4 := set[square.d]
 			if ok3 && ok4 {
-				cornerSet := NewSet([]Point{
-					corner1,
-					corner2,
-					corner3,
-					corner4,
-				})
-				corners := []string{
-					corner1.String(),
-					corner2.String(),
-					corner3.String(),
-					corner4.String(),
-				}
-				if len(cornerSet) != 4 {
-					panic(fmt.Sprint(corners))
-				}
-				slices.Sort(corners)
-				square := strings.Join(corners, "|")
-				if _, alreadyFound := found[square]; !alreadyFound {
-					found[square] = struct{}{}
+				s := square.String()
+				if _, alreadyFound := found[s]; !alreadyFound {
+					found[s] = struct{}{}
 				}
 			}
 		}
@@ -130,4 +114,40 @@ func filterCol(all []Point, of Point) (results []Point) {
 		}
 	}
 	return results
+}
+
+////////////////////////////////////////////////////////////////
+
+type Square struct {
+	a, b, c, d Point
+}
+
+func (this Square) String() string {
+	all := []string{
+		this.a.String(),
+		this.b.String(),
+		this.c.String(),
+		this.d.String(),
+	}
+	slices.Sort(all)
+	return strings.Join(all, " ")
+}
+func (this Square) isValid(field Set) bool {
+	_, a := field[this.a]
+	_, b := field[this.b]
+	_, c := field[this.c]
+	_, d := field[this.d]
+	set := NewSet([]Point{this.a, this.b, this.c, this.d})
+	return a && b && c && d && len(set) == 4
+}
+func newSquare(a, b Point) (result Square) {
+	result.a = a
+	result.b = b
+	colDiff := a.Col - b.Col
+	rowDiff := a.Row - b.Row
+	result.c.Row = b.Row + colDiff
+	result.c.Col = b.Col - rowDiff
+	result.d.Row = a.Row + colDiff
+	result.d.Col = a.Col - rowDiff
+	return result
 }
