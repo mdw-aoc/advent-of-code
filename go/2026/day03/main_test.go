@@ -64,13 +64,9 @@ func gatherStandingSquares(input []string) []string {
 			if !square.isValid(set) {
 				continue
 			}
-			_, ok3 := set[square.c]
-			_, ok4 := set[square.d]
-			if ok3 && ok4 {
-				s := square.String()
-				if _, alreadyFound := found[s]; !alreadyFound {
-					found[s] = struct{}{}
-				}
+			s := square.String()
+			if _, alreadyFound := found[s]; !alreadyFound {
+				found[s] = struct{}{}
 			}
 		}
 	}
