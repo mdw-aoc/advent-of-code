@@ -31,6 +31,28 @@ func TestPart1(t *testing.T) {
 		t.Error(len(squares), 316)
 	}
 }
+func TestPart2Samples(t *testing.T) {
+	for i, test := range part2TestCases {
+		t.Run(fmt.Sprint(i), func(t *testing.T) {
+			squares := gatherAllSquares(test.Input)
+			if len(squares) != test.ExpectedCount {
+				t.Error(len(squares), test.ExpectedCount)
+				t.Error("\n" + strings.Join(test.Input, "\n"))
+				t.Error(squares)
+			}
+		})
+	}
+}
+func TestPart2(t *testing.T) {
+	rawInput, err := os.ReadFile("input.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	squares := gatherAllSquares(strings.Fields(string(rawInput)))
+	if len(squares) != 1273 {
+		t.Error(len(squares), 1273)
+	}
+}
 
 func gatherStandingSquares(input []string) []string {
 	all := allCorners(input)
@@ -49,6 +71,25 @@ func gatherStandingSquares(input []string) []string {
 				if _, alreadyFound := found[s]; !alreadyFound {
 					found[s] = struct{}{}
 				}
+			}
+		}
+	}
+	return slices.Collect(maps.Keys(found))
+}
+
+func gatherAllSquares(input []string) []string {
+	all := allCorners(input)
+	set := NewSet(all...)
+	found := make(map[string]struct{})
+	for a := 0; a < len(all); a++ {
+		for b := a + 1; b < len(all); b++ {
+			square := newSquare(all[a], all[b])
+			if !square.isValid(set) {
+				continue
+			}
+			s := square.String()
+			if _, alreadyFound := found[s]; !alreadyFound {
+				found[s] = struct{}{}
 			}
 		}
 	}

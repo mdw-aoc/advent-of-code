@@ -110,3 +110,94 @@ var part1TestCases = []testCase{
 		ExpectedCount: 30,
 	},
 }
+
+var part2TestCases = []testCase{
+	{
+		Input: strings.Fields(`
+#...#
+.....
+.....
+.....
+#...#
+		`),
+		ExpectedCount: 1,
+	},
+	{
+		Input: strings.Fields(`
+.#...
+....#
+.....
+#....
+...#.
+		`),
+		ExpectedCount: 1,
+	},
+	{
+		Input: strings.Fields(`
+..#..
+.....
+#...#
+.....
+..#..
+		`),
+		ExpectedCount: 1,
+	},
+	{
+		Input: strings.Fields(`
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+		`),
+		ExpectedCount: 1,
+	},
+	{
+		Input: strings.Fields(`
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+		`),
+		ExpectedCount: 6,
+	},
+	{
+		Input: strings.Fields(`
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+		`),
+		ExpectedCount: 6,
+	},
+	{
+		Input: strings.Fields(`
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+		`),
+		ExpectedCount: 5,
+	},
+	{
+		Input: strings.Fields(`
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+		`),
+		ExpectedCount: 196,
+	},
+}
