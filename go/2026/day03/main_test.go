@@ -12,7 +12,7 @@ import (
 func TestPart1Samples(t *testing.T) {
 	for i, test := range testCases {
 		t.Run(fmt.Sprint(i), func(t *testing.T) {
-			squares := gatherSquares(test.Input)
+			squares := gatherStandingSquares(test.Input)
 			if len(squares) != test.ExpectedCount {
 				t.Error(len(squares), test.ExpectedCount)
 				t.Error("\n" + strings.Join(test.Input, "\n"))
@@ -26,7 +26,7 @@ func TestPart1(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	squares := gatherSquares(strings.Fields(string(rawInput)))
+	squares := gatherStandingSquares(strings.Fields(string(rawInput)))
 	if len(squares) != 316 {
 		t.Error(len(squares), 316)
 	}
@@ -39,7 +39,7 @@ func abs(v int) int {
 	return v
 }
 
-func gatherSquares(input []string) []string {
+func gatherStandingSquares(input []string) []string {
 	all := allTrees(input)
 	set := NewSet(all)
 	found := make(map[string]struct{})
